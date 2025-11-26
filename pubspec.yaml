@@ -1,0 +1,36 @@
+name: aylanta
+description: "Приложение для Android TV для ознакомления с фильмами и сериалами из открытых источников"
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_hooks:
+  go_router: ^17.0.0
+  hooks_riverpod: ^3.0.3
+  intl: ^0.20.2
+  shared_preferences: ^2.5.3
+
+dev_dependencies:
+  custom_lint:
+  flutter_lints: ^5.0.0
+  riverpod_lint: ^3.0.3
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+  assets:
+    - assets/icons/
+    - fonts/
+
+  fonts:
+    - family: 'Golos UI'
+      fonts:
+        - asset: fonts/golos-ui_vf.ttf
