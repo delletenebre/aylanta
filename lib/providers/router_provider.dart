@@ -3,7 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../pages/error_page.dart';
-import '../pages/home_page.dart';
+import '../pages/home_layout.dart';
+import '../pages/selections_page.dart';
 import '../pages/movies_page.dart';
 
 import 'auth_provider.dart';
@@ -51,21 +52,28 @@ final routerProvider = Provider<GoRouter>(
       //     return const SigninPage();
       //   },
       // ),
-      ShellRoute(
-        navigatorKey: mainNavigatorKey,
-        builder: (context, state, child) {
-          return HomePage(child: child);
+      GoRoute(
+        path: '/',
+        builder: (context, state) {
+          return const HomeLayout();
         },
-        routes: [
-          /// стартовая страница
-          GoRoute(
-            path: '/',
-            builder: (context, state) {
-              return const MoviesPage();
-            },
-          ),
-        ],
       ),
+
+      // ShellRoute(
+      //   navigatorKey: mainNavigatorKey,
+      //   builder: (context, state, child) {
+      //     return HomeLayout();
+      //   },
+      //   routes: [
+      //     /// стартовая страница
+      //     GoRoute(
+      //       path: '/',
+      //       builder: (context, state) {
+      //         return const MoviesPage();
+      //       },
+      //     ),
+      //   ],
+      // ),
     ],
   ),
 );

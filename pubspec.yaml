@@ -11,6 +11,9 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  
+  animations: ^2.1.1
+  custom_sliding_segmented_control: ^1.8.5
   flutter_hooks:
   go_router: ^17.0.0
   hooks_riverpod: ^3.0.3

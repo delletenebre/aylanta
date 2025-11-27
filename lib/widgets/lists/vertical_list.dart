@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../dpad/dpad.dart';
+
 class VerticalListScope extends InheritedWidget {
   final VerticalListState state;
 
@@ -68,19 +70,27 @@ class VerticalListState extends State<VerticalList> {
   Widget build(context) {
     return FocusScope(
       node: focusScopeNode,
-      child: VerticalListScope(
-        state: this,
-        child: ListenableBuilder(
-          listenable: controller,
-          builder: (context, child) {
-            return ListView.separated(
-              itemCount: controller.itemsCount,
-              itemBuilder: (context, index) {
-                return controller.items[index];
-              },
-              separatorBuilder: (context, index) => SizedBox(height: 12.0),
-            );
-          },
+      child: Dpad(
+        onUp: () {
+          FocusScope.of(context).previousFocus();
+        },
+        onDown: () {
+          FocusScope.of(context).nextFocus();
+        },
+        child: VerticalListScope(
+          state: this,
+          child: ListenableBuilder(
+            listenable: controller,
+            builder: (context, child) {
+              return ListView.separated(
+                itemCount: controller.itemsCount,
+                itemBuilder: (context, index) {
+                  return controller.items[index];
+                },
+                separatorBuilder: (context, index) => SizedBox(height: 12.0),
+              );
+            },
+          ),
         ),
       ),
     );

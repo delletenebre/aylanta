@@ -12,67 +12,88 @@ class MoviesPage extends StatelessWidget {
   Widget build(context) {
     final controller = VerticalListController();
 
-    return SizedBox(
-      height: 200,
-      child: HorizontalFocusList(
+    return Padding(
+      padding: const EdgeInsets.only(top: 128.0),
+      child: Column(
+        spacing: 12.0,
         children: [
-          GlowItem(child: Text('1')),
-          GlowItem(child: Text('2')),
-          GlowItem(child: Text('2')),
-          GlowItem(child: Text('2')),
-          GlowItem(child: Text('2')),
-          GlowItem(child: Text('2')),
+          HorizontalFocusList(
+            height: 200,
+            children: [
+              GlowItem(child: Text('1')),
+              GlowItem(child: Text('2')),
+              GlowItem(child: Text('2')),
+              GlowItem(child: Text('2')),
+              GlowItem(child: Text('2')),
+              GlowItem(child: Text('2')),
+            ],
+          ),
+          HorizontalFocusList(
+            height: 200,
+            children: [
+              GlowItem(child: Text('1')),
+              GlowItem(child: Text('2')),
+              GlowItem(child: Text('2')),
+              GlowItem(child: Text('2')),
+              GlowItem(child: Text('2')),
+              GlowItem(child: Text('2')),
+            ],
+          ),
         ],
       ),
     );
 
-    return VerticalList(
-      controller: controller,
-      children: [
-        SizedBox(
-          height: 200,
-          child: FocusScope(
-            child: ListView(
-              children: [
-                GlowItem(child: Text('1')),
-                GlowItem(child: Text('2')),
-                GlowItem(child: Text('2')),
-                GlowItem(child: Text('2')),
-                GlowItem(child: Text('2')),
-                GlowItem(child: Text('2')),
-                GlowItem(child: Text('2')),
-                GlowItem(child: Text('2')),
-                GlowItem(child: Text('2')),
-              ],
-            ),
-          ),
-        ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 128.0),
+      child: VerticalList(
+        controller: controller,
 
-        SizedBox(
-          height: 200,
-          child: FocusScope(
-            child: Row(
-              spacing: 12.0,
-              children: [
-                GlowItem(child: Text('3')),
-                GlowItem(child: Text('4')),
-              ],
+        children: [
+          SizedBox(
+            height: 200,
+            child: FocusScope(
+              child: ListView(
+                children: [
+                  GlowItem(child: Text('1')),
+                  GlowItem(child: Text('2')),
+                  GlowItem(child: Text('2')),
+                  GlowItem(child: Text('2')),
+                  GlowItem(child: Text('2')),
+                  GlowItem(child: Text('2')),
+                  GlowItem(child: Text('2')),
+                  GlowItem(child: Text('2')),
+                  GlowItem(child: Text('2')),
+                ],
+              ),
             ),
           ),
-        ),
-        SizedBox(
-          height: 200,
-          child: FocusScope(
-            child: Row(
-              spacing: 12.0,
-              children: [
-                GlowItem(child: Text('3')),
-                GlowItem(child: Text('4')),
-              ],
+
+          SizedBox(
+            height: 200,
+            child: FocusScope(
+              child: Row(
+                spacing: 12.0,
+                children: [
+                  GlowItem(child: Text('3')),
+                  GlowItem(child: Text('4')),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+          SizedBox(
+            height: 200,
+            child: FocusScope(
+              child: Row(
+                spacing: 12.0,
+                children: [
+                  GlowItem(child: Text('3')),
+                  GlowItem(child: Text('4')),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -80,11 +101,13 @@ class MoviesPage extends StatelessWidget {
 class HorizontalFocusList extends StatefulWidget {
   final List<Widget> children;
   final double itemSpacing;
+  final double height;
 
   const HorizontalFocusList({
     super.key,
     required this.children,
     this.itemSpacing = 12.0,
+    this.height = 200.0,
   });
 
   @override
@@ -140,89 +163,56 @@ class _HorizontalFocusListState extends State<HorizontalFocusList> {
   void moveRight() {
     if (isScrolling || focusedIndex >= widget.children.length - 1) return;
     setState(() => focusedIndex++);
+    FocusScope.of(itemKeys[focusedIndex].currentContext!).nextFocus();
     scrollToIndex(focusedIndex);
   }
 
   void moveLeft() {
     if (isScrolling || focusedIndex <= 0) return;
     setState(() => focusedIndex--);
+    FocusScope.of(itemKeys[focusedIndex].currentContext!).previousFocus();
     scrollToIndex(focusedIndex);
-  }
-
-  // ------------------------------------------------
-  // TV-style focus key handler (no losing focus!)
-  // ------------------------------------------------
-  KeyEventResult handleKey(FocusNode node, KeyEvent event) {
-    // if (event is! KeyDownEvent) return KeyEventResult.handled;
-
-    if (event.logicalKey == LogicalKeyboardKey.arrowRight) {
-      moveRight();
-      return KeyEventResult.handled;
-    }
-
-    if (event.logicalKey == LogicalKeyboardKey.arrowLeft) {
-      moveLeft();
-      return KeyEventResult.handled;
-    }
-
-    return KeyEventResult.ignored;
   }
 
   @override
   Widget build(context) {
-    return ListView.separated(
-      padding: const EdgeInsets.symmetric(horizontal: 12.0),
-      controller: scrollController,
-      scrollDirection: Axis.horizontal,
-      itemCount: widget.children.length,
-      separatorBuilder: (_, __) => SizedBox(width: widget.itemSpacing),
-      itemBuilder: (context, i) {
-        return Dpad(
-          key: itemKeys[i],
-          onLeft: () {
-            moveLeft();
-          },
-          onRight: () {
-            moveRight();
-          },
-          child: AnimatedScale(
-            scale: focusedIndex == i ? 1.1 : 1.0,
-            duration: Duration(milliseconds: 140),
-            child: AnimatedContainer(
-              duration: Duration(milliseconds: 140),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: focusedIndex == i ? Colors.red : Colors.blue,
-                  width: 3,
-                ),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: widget.children[i],
-            ),
-          ),
-        );
-        return SizedBox(
-          key: itemKeys[i],
-          child: Focus(
-            autofocus: i == 0,
-            child: AnimatedScale(
-              scale: focusedIndex == i ? 1.1 : 1.0,
-              duration: Duration(milliseconds: 140),
-              child: AnimatedContainer(
+    return SizedBox(
+      height: widget.height,
+      child: FocusScope(
+        child: ListView.separated(
+          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+          controller: scrollController,
+          scrollDirection: Axis.horizontal,
+          itemCount: widget.children.length,
+          separatorBuilder: (_, __) => SizedBox(width: widget.itemSpacing),
+          itemBuilder: (context, i) {
+            return Dpad(
+              key: itemKeys[i],
+              onLeft: () {
+                moveLeft();
+              },
+              onRight: () {
+                moveRight();
+              },
+              child: AnimatedScale(
+                scale: focusedIndex == i ? 1.1 : 1.0,
                 duration: Duration(milliseconds: 140),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: focusedIndex == i ? Colors.red : Colors.blue,
-                    width: 3,
+                child: AnimatedContainer(
+                  duration: Duration(milliseconds: 140),
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: focusedIndex == i ? Colors.red : Colors.blue,
+                      width: 3,
+                    ),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  borderRadius: BorderRadius.circular(12),
+                  child: widget.children[i],
                 ),
-                child: widget.children[i],
               ),
-            ),
-          ),
-        );
-      },
+            );
+          },
+        ),
+      ),
     );
   }
 }
